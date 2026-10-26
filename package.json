@@ -2,10 +2,11 @@
   "name": "queue-js",
   "version": "0.1.2",
   "description": "Efficient queue implementations in JavaScript with familiar Array interface",
+  "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "pretest": "eslint .",
-    "test": "mocha test"
+    "pretest": "biome lint .",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -23,10 +24,6 @@
   },
   "homepage": "https://github.com/sanori/queue-js#readme",
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "chai": "^6.2.2",
-    "eslint": "^10.0.3",
-    "globals": "^17.4.0",
-    "mocha": "^12.0.0-beta-10"
+    "@biomejs/biome": "2.6.3"
   }
 }
