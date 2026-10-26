@@ -1,6 +1,6 @@
 'use strict';
 const { describe, it } = require('node:test');
-const { expect } = require('chai');
+const assert = require('node:assert');
 const Q = require('../queue');
 
 describe('queue', () => {
@@ -18,20 +18,20 @@ describe('queue', () => {
       const segSize = Math.round(Math.random() * (testSize - cur));
       for (let i = 0; i < segSize; i++) {
         q.push(testInput[cur+i]);
-        expect(q.length).to.be.equal(i + 1);
+        assert.strictEqual(q.length, i + 1);
       }
       for (let i = 0; i < segSize; i++) {
         output[cur+i] = q.shift();
-        expect(q.length).to.be.equal(segSize - i - 1);
+        assert.strictEqual(q.length, segSize - i - 1);
       }
       cur += segSize;
     }
-    expect(output).to.be.deep.equal(testInput);
+    assert.deepStrictEqual(output, testInput);
   });
 
   it('must return properly when empty', () => {
     const q = new Q();
-    expect(q.length).to.be.equal(0);
-    expect(q.shift()).to.be.equal(undefined);
+    assert.strictEqual(q.length, 0);
+    assert.strictEqual(q.shift(), undefined);
   });
 });
