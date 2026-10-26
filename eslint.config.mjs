@@ -17,10 +17,4 @@ export default defineConfig([
       sourceType: 'script'
     }
   },
-  {
-    files: ['test/*-test.js'],
-    languageOptions: {
-      globals: globals.mocha,
-    }
-  },
 ]);

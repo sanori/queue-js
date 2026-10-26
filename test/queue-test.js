@@ -1,4 +1,5 @@
 'use strict';
+const { describe, it } = require('node:test');
 const { expect } = require('chai');
 const Q = require('../queue');
 
