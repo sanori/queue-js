@@ -6,7 +6,7 @@ So you don't need to specify the array size initially.
 Moreover, we can use it as a stack, queue, and DEQue (double-ended queue).
 The following diagram summarizes the related methods and properties:
 
-![array](docs/js-array.png)
+![array](docs/js-array.svg)
 
 When we use a JavaScript array as a queue,
 we use `push` to insert an item to the queue and
