@@ -11,10 +11,10 @@ Q.prototype = {
   },
   at(i) {
     if (i === 0) {
-      return (this._stack2.length > 0) ? this._stack2.at(-1) : this._stack1.at(0);
+      return this._stack2.length > 0 ? this._stack2.at(-1) : this._stack1.at(0);
     }
     if (i === -1) {
-      return (this._stack1.length > 0) ? this._stack1.at(-1) : this._stack2.at(0);
+      return this._stack1.length > 0 ? this._stack1.at(-1) : this._stack2.at(0);
     }
     return undefined;
   },
@@ -28,7 +28,7 @@ Q.prototype = {
   },
   get length() {
     return this._stack1.length + this._stack2.length;
-  }
+  },
 };
 
 module.exports = Q;
