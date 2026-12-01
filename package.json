@@ -1,6 +1,6 @@
 {
   "name": "queue-js",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Efficient queue implementations in JavaScript with familiar Array interface",
   "type": "commonjs",
   "main": "index.js",
@@ -24,6 +24,6 @@
   },
   "homepage": "https://github.com/sanori/queue-js#readme",
   "devDependencies": {
-    "@biomejs/biome": "2.6.3"
+    "@biomejs/biome": "2.6.9"
   }
 }
