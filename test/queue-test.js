@@ -34,4 +34,42 @@ describe('queue', () => {
     assert.strictEqual(q.length, 0);
     assert.strictEqual(q.shift(), undefined);
   });
+
+  it('must provide proper head & tail values', () => {
+    const q = new Q();
+    assert.strictEqual(q.at(0), undefined);
+    assert.strictEqual(q.at(-1), undefined);
+    const testInput = [1, 5, 7, 10, 4, 9];
+    for (let i = 0; i < testInput.length; i++) {
+      q.push(testInput[i]);
+    }
+    assert.strictEqual(q.at(0), 1);
+    assert.strictEqual(q.at(-1), 9);
+    assert.strictEqual(q.shift(), 1);
+    assert.strictEqual(q.at(0), 5);
+    assert.strictEqual(q.at(-1), 9);
+    q.push(2);
+    assert.strictEqual(q.at(0), 5);
+    assert.strictEqual(q.at(-1), 2);
+    q.push(3);
+    assert.strictEqual(q.at(0), 5);
+    assert.strictEqual(q.at(-1), 3);
+    while (q.length > 0) {
+      q.shift();
+    }
+    assert.strictEqual(q.at(0), undefined);
+    assert.strictEqual(q.at(-1), undefined);
+  });
+
+  it('.at(idx) must return `undefined` when idx is neither 0 nor -1', () => {
+    const q = new Q();
+    assert.strictEqual(q.at(1), undefined);
+    const testInput = [1, 5, 7, 10, 4, 9];
+    for (let i = 0; i < testInput.length; i++) {
+      q.push(testInput[i]);
+    }
+    for (let i = 1; i < testInput.length - 1; i++) {
+      assert.strictEqual(q.at(i), undefined);
+    }
+  });
 });
